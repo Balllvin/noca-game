@@ -1,0 +1,156 @@
+{
+  "base_e2b_status": "pending_colab_gpu_eval",
+  "base_model": "google/gemma-4-E2B-it",
+  "games": {
+    "2048": {
+      "oracle": {
+        "episodes": 3,
+        "legal_rate": 1.0,
+        "mean_env_step_ms": 7.928,
+        "mean_episode_reward": 4.9333,
+        "steps": 18,
+        "tick_hz": 1
+      },
+      "oracle_minus_random_reward": 0.8605,
+      "random": {
+        "episodes": 3,
+        "legal_rate": 0.9444,
+        "mean_env_step_ms": 7.874,
+        "mean_episode_reward": 4.0728,
+        "steps": 18,
+        "tick_hz": 1
+      }
+    },
+    "chess": {
+      "oracle": {
+        "episodes": 3,
+        "legal_rate": 1.0,
+        "mean_env_step_ms": 11.605,
+        "mean_episode_reward": 4.0,
+        "steps": 12,
+        "tick_hz": 1
+      },
+      "oracle_minus_random_reward": 4.0,
+      "random": {
+        "episodes": 3,
+        "legal_rate": 0.1667,
+        "mean_env_step_ms": 7.482,
+        "mean_episode_reward": 0.0,
+        "steps": 12,
+        "tick_hz": 1
+      }
+    },
+    "connect4": {
+      "oracle": {
+        "episodes": 3,
+        "legal_rate": 1.0,
+        "mean_env_step_ms": 7.447,
+        "mean_episode_reward": 6.0,
+        "steps": 18,
+        "tick_hz": 1
+      },
+      "oracle_minus_random_reward": 4.1212,
+      "random": {
+        "episodes": 3,
+        "legal_rate": 1.0,
+        "mean_env_step_ms": 59.338,
+        "mean_episode_reward": 1.8788,
+        "steps": 14,
+        "tick_hz": 1
+      }
+    },
+    "fps_aim": {
+      "oracle": {
+        "episodes": 3,
+        "legal_rate": 1.0,
+        "mean_env_step_ms": 4.348,
+        "mean_episode_reward": 5.2143,
+        "steps": 18,
+        "tick_hz": 20
+      },
+      "oracle_minus_random_reward": 4.7312,
+      "random": {
+        "episodes": 3,
+        "legal_rate": 1.0,
+        "mean_env_step_ms": 4.259,
+        "mean_episode_reward": 0.4831,
+        "steps": 18,
+        "tick_hz": 20
+      }
+    },
+    "minesweeper": {
+      "oracle": {
+        "episodes": 3,
+        "legal_rate": 1.0,
+        "mean_env_step_ms": 4.795,
+        "mean_episode_reward": 6.1418,
+        "steps": 18,
+        "tick_hz": 1
+      },
+      "oracle_minus_random_reward": 4.9425,
+      "random": {
+        "episodes": 3,
+        "legal_rate": 0.8,
+        "mean_env_step_ms": 4.754,
+        "mean_episode_reward": 1.1993,
+        "steps": 15,
+        "tick_hz": 1
+      }
+    },
+    "sudoku": {
+      "oracle": {
+        "episodes": 3,
+        "legal_rate": 1.0,
+        "mean_env_step_ms": 7.35,
+        "mean_episode_reward": 4.9653,
+        "steps": 18,
+        "tick_hz": 1
+      },
+      "oracle_minus_random_reward": 4.2806,
+      "random": {
+        "episodes": 3,
+        "legal_rate": 0.6111,
+        "mean_env_step_ms": 7.175,
+        "mean_episode_reward": 0.6847,
+        "steps": 18,
+        "tick_hz": 1
+      }
+    },
+    "tetris": {
+      "oracle": {
+        "episodes": 3,
+        "legal_rate": 1.0,
+        "mean_env_step_ms": 3.395,
+        "mean_episode_reward": 6.1667,
+        "steps": 18,
+        "tick_hz": 20
+      },
+      "oracle_minus_random_reward": 5.7525,
+      "random": {
+        "episodes": 3,
+        "legal_rate": 1.0,
+        "mean_env_step_ms": 5.238,
+        "mean_episode_reward": 0.4142,
+        "steps": 18,
+        "tick_hz": 20
+      }
+    }
+  },
+  "latency_sheet": {
+    "assumptions": "gemma4-mac-infer ngram+assistant Q8_0 B=4 ~245.1 tok/s avg decode (~324.6 json_tool); ~140-220 output tok/turn -> ~570-900 ms/turn",
+    "batched_action_seq_required": [
+      "tetris (20 Hz via 8-tick action_seq)",
+      "fps_aim (20 Hz trainer / 60 Hz CS2 replay via 16-tick action_seq, ~1-2 Hz VLM turn rate without reactive C++ controller)"
+    ],
+    "turn_based_viable": [
+      "chess",
+      "2048",
+      "connect4",
+      "sudoku",
+      "minesweeper"
+    ]
+  },
+  "refusal_gate_max": 0.05,
+  "schema_version": "1.0",
+  "split": "val"
+}

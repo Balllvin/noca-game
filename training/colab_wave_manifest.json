@@ -1,0 +1,147 @@
+{
+  "manifest_version": "1.0",
+  "base_model": "google/gemma-4-E2B-it",
+  "compute_policy": {
+    "policy_compute": "colab_gpu_only",
+    "local_mac_metal_policy_runs": false,
+    "sequential_colab_cli": true,
+    "max_upload_bytes": 29360128,
+    "max_download_bytes": 104857600,
+    "forbidden_colab_subcommands": ["usage", "sessions"],
+    "post_rl_sft_polish_allowed": false
+  },
+  "physics_limits": {
+    "max_seq_len": 0,
+    "max_new_tokens": null,
+    "enable_thinking": true,
+    "think_budget": null,
+    "trunc_penalty": 0.0,
+    "loop_penalty": 1.0,
+    "stop_on_repetition_loop_only": true
+  },
+  "bsd_judge": {
+    "model_dir": "/Users/alvin/models/BS-D-1.2-Flash",
+    "quant": "INT8",
+    "mode": "isolated",
+    "prefix_cache_mb": 0,
+    "num_workers": 1,
+    "payload_key": "state",
+    "per_type_temp": {
+      "noul": 1.771855,
+      "score": 1.35415,
+      "choice": 1.75
+    },
+    "disabled_hard_veto_probes": [
+      "overthinking_or_bloat",
+      "empty_or_blind_action",
+      "schema_or_arg_defect",
+      "is_looping_or_stuck"
+    ]
+  },
+  "stages": [
+    {
+      "id": "stage1_trunk_sft",
+      "type": "sft",
+      "hardware_ladder": ["a100", "l4", "t4"],
+      "anchor_frac_target": 0.18,
+      "requires_bsd12_curated": true,
+      "requires_decontam_clean": true,
+      "remote_command_python": "import subprocess; subprocess.run(['python3', 'training/sft_stage1.py', '--base-model', 'google/gemma-4-E2B-it', '--train-jsonl', 'stage1_trunk.jsonl.gz', '--manifest', 'stage1_manifest.json', '--output-dir', 'runs/stage1_trunk', '--max-seq-len', '0'], check=True)"
+    },
+    {
+      "id": "rl_wave_01_chess",
+      "type": "rl_drgrpo",
+      "game_id": "chess",
+      "intervening_sft_allowed": false,
+      "requires_pre_rl_gold_ci": true,
+      "keep_zero_var_for_bsd": true,
+      "requires_durable_hf_shard_receipt": true,
+      "wave_steps": 16,
+      "save_every": 8,
+      "remote_command_python": "import subprocess; subprocess.run(['python3', 'training/rl_per_game.py', 'rollout', '--adapter-config', 'adapters/chess/config.yaml', '--keep-zero-var-for-bsd', '--max-seq-len', '0', '--out-shard', 'rollout_chess_w1.jsonl.gz'], check=True)"
+    },
+    {
+      "id": "rl_wave_01_2048",
+      "type": "rl_drgrpo",
+      "game_id": "2048",
+      "intervening_sft_allowed": false,
+      "requires_pre_rl_gold_ci": true,
+      "keep_zero_var_for_bsd": true,
+      "requires_durable_hf_shard_receipt": true,
+      "wave_steps": 16,
+      "save_every": 8,
+      "remote_command_python": "import subprocess; subprocess.run(['python3', 'training/rl_per_game.py', 'rollout', '--adapter-config', 'adapters/2048/config.yaml', '--keep-zero-var-for-bsd', '--max-seq-len', '0', '--out-shard', 'rollout_2048_w1.jsonl.gz'], check=True)"
+    },
+    {
+      "id": "rl_wave_01_minesweeper",
+      "type": "rl_drgrpo",
+      "game_id": "minesweeper",
+      "intervening_sft_allowed": false,
+      "requires_pre_rl_gold_ci": true,
+      "keep_zero_var_for_bsd": true,
+      "requires_durable_hf_shard_receipt": true,
+      "wave_steps": 16,
+      "save_every": 8,
+      "remote_command_python": "import subprocess; subprocess.run(['python3', 'training/rl_per_game.py', 'rollout', '--adapter-config', 'adapters/minesweeper/config.yaml', '--keep-zero-var-for-bsd', '--max-seq-len', '0', '--out-shard', 'rollout_minesweeper_w1.jsonl.gz'], check=True)"
+    },
+    {
+      "id": "rl_wave_01_tetris",
+      "type": "rl_drgrpo",
+      "game_id": "tetris",
+      "intervening_sft_allowed": false,
+      "requires_pre_rl_gold_ci": true,
+      "keep_zero_var_for_bsd": true,
+      "requires_durable_hf_shard_receipt": true,
+      "wave_steps": 16,
+      "save_every": 8,
+      "remote_command_python": "import subprocess; subprocess.run(['python3', 'training/rl_per_game.py', 'rollout', '--adapter-config', 'adapters/tetris/config.yaml', '--keep-zero-var-for-bsd', '--max-seq-len', '0', '--out-shard', 'rollout_tetris_w1.jsonl.gz'], check=True)"
+    },
+    {
+      "id": "rl_wave_01_fps_aim_cs2",
+      "type": "rl_drgrpo",
+      "game_id": "fps_aim_cs2",
+      "intervening_sft_allowed": false,
+      "requires_pre_rl_gold_ci": true,
+      "keep_zero_var_for_bsd": true,
+      "requires_durable_hf_shard_receipt": true,
+      "wave_steps": 16,
+      "save_every": 8,
+      "remote_command_python": "import subprocess; subprocess.run(['python3', 'training/rl_per_game.py', 'rollout', '--adapter-config', 'adapters/fps_aim_cs2/config.yaml', '--keep-zero-var-for-bsd', '--max-seq-len', '0', '--out-shard', 'rollout_fps_aim_cs2_w1.jsonl.gz'], check=True)"
+    },
+    {
+      "id": "rl_wave_01_connect4",
+      "type": "rl_drgrpo",
+      "game_id": "connect4",
+      "intervening_sft_allowed": false,
+      "requires_pre_rl_gold_ci": true,
+      "keep_zero_var_for_bsd": true,
+      "requires_durable_hf_shard_receipt": true,
+      "wave_steps": 16,
+      "save_every": 8,
+      "remote_command_python": "import subprocess; subprocess.run(['python3', 'training/rl_per_game.py', 'rollout', '--adapter-config', 'adapters/connect4/config.yaml', '--keep-zero-var-for-bsd', '--max-seq-len', '0', '--out-shard', 'rollout_connect4_w1.jsonl.gz'], check=True)"
+    },
+    {
+      "id": "rl_wave_01_sudoku",
+      "type": "rl_drgrpo",
+      "game_id": "sudoku",
+      "intervening_sft_allowed": false,
+      "requires_pre_rl_gold_ci": true,
+      "keep_zero_var_for_bsd": true,
+      "requires_durable_hf_shard_receipt": true,
+      "wave_steps": 16,
+      "save_every": 8,
+      "remote_command_python": "import subprocess; subprocess.run(['python3', 'training/rl_per_game.py', 'rollout', '--adapter-config', 'adapters/sudoku/config.yaml', '--keep-zero-var-for-bsd', '--max-seq-len', '0', '--out-shard', 'rollout_sudoku_w1.jsonl.gz'], check=True)"
+    },
+    {
+      "id": "optional_bdm_dpo",
+      "type": "bdm_dpo",
+      "optional": true,
+      "anchor_frac_min": 0.15,
+      "margin_cap_stop": 3.8,
+      "step_kl_brake_max": 0.015,
+      "ema_kl_brake_max": 0.01,
+      "synthetic_strip_allowed": false,
+      "remote_command_python": "import subprocess; subprocess.run(['python3', 'training/bdm_dpo.py', '--pairs-jsonl', 'dpo_pairs.jsonl.gz', '--anchor-jsonl', 'anchor_slice.jsonl.gz', '--adapter-in', 'runs/rl_best', '--output-dir', 'runs/bdm_dpo', '--max-seq-len', '0'], check=True)"
+    }
+  ]
+}

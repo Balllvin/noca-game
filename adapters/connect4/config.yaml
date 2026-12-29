@@ -1,0 +1,52 @@
+game_id: connect4
+adapter_name: noca-game-connect4-lora
+base_trunk: google/gemma-4-E2B-it+noca-game-stage1
+env_entry: envs.board.game_connect4:Connect4Env
+verifier_backend: alphabeta_minimax_solver
+lora:
+  r: 16
+  alpha: 32
+  dropout: 0.0
+  target_scope: language_model_linear_and_ple
+control:
+  primitives: [mouse_move_abs, mouse_button, key_state, wait_ms]
+  vision_tier: 560
+  tick_hz: 1.0
+  action_seq_max_ticks: 1
+  latency_budget_ms: 2000
+policy_limits:
+  max_seq_len: 0
+  enable_thinking: true
+  think_budget: null
+  trunc_penalty: 0.0
+  loop_penalty: 1.0
+reward_weights:
+  strict_pass_base: 1.0
+  strict_pass_cap: 1.15
+  fail_shaping_cap: 0.20
+  minimax_value_match: 1.0
+dataset_slice:
+  hf_repos: [arena-education/connect4-pons-eval, JuliaLapiuk/connect4-eval-gen2-data, tomo202/connect4_large-1-recut]
+  anchor_frac: 0.18
+bsd_shaping:
+  model_dir: /Users/alvin/models/BS-D-1.2-Flash
+  mode: isolated
+  quant: INT8
+  prefix_cache_mb: 0
+  num_workers: 1
+  disabled_hard_veto_probes: [overthinking_or_bloat, empty_or_blind_action, schema_or_arg_defect, is_looping_or_stuck]
+rl:
+  algorithm: dr_grpo_global_norm
+  beta_kl: 0.04
+  clip_eps: 0.20
+  collapse_step: 150
+  tau_2: 0.50
+  wave_steps: 16
+  save_every: 8
+  keep_zero_var_for_bsd: true
+  post_rl_sft_polish: false
+promotion_gate:
+  require_matched_base_e2b: true
+  min_legal_move_rate: 0.99
+  min_win_rate_vs_random: 0.95
+  refusal_gate_max: 0.05
