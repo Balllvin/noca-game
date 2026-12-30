@@ -1,6 +1,27 @@
 # NOCA Game
 
-NOCA Game is a standalone gaming agent, true mouse and keyboard tool runtime, multi-game verifiable RL environment suite, and Colab `Dr. GRPO` + `BS-D-1.2-Flash` + per-game LoRA pipeline starting fresh from `google/gemma-4-E2B-it`.
+NOCA Game is a standalone gaming agent, true mouse and keyboard tool runtime, multi-game verifiable RL environment suite, and Colab `Dr. GRPO` + `BS-D-1.2-Flash` + per-game LoRA pipeline starting fresh from [`google/gemma-4-E2B-it`](https://huggingface.co/google/gemma-4-E2B-it).
+
+- Hugging Face model card: [`balllvin/NOCA-Game-E2B`](https://huggingface.co/balllvin/NOCA-Game-E2B) (pre-training release; trained weights pending Colab GPU training).
+- Companion desktop app: [`Balllvin/noca-dive`](https://github.com/Balllvin/noca-dive) (`NOCA-1.2-E2B-GGUF`).
+
+## Demo Film (Cinetic Studio 3.1 · Oracle & Harness Demo)
+
+[Watch or download `demo/noca_game_demo.mp4` (`1920x1080`, `60 fps`, `30.20 s`, `12.2 MiB`, `H.264 bt709`, `AAC 48 kHz stereo`, `-14.9 LUFS` / `-1.0 dBFS`)](demo/noca_game_demo.mp4)
+
+![NOCA Game Demo Poster](demo/cinetic/poster.png)
+
+Built with [Leonxlnx/cinetic](https://github.com/Leonxlnx/cinetic) (`lettering.py`, `kinetic.py`, `fx.py`, `rhythm.py`, `tempo.py`), beat-locked at `150.00 BPM` across `1,812` frames and driven 100% by live verified oracle traces across all 7 `GameEnv` environments (3/3 **FPS Aim** headshots, 10/10 single-ply legal **Stockfish 18 UCI** Scotch Game moves, **Tetris SRS** double clear, **2048** `+84 -> 64`, **Minesweeper** 59-cell flood-fill, **Connect 4** diagonal win, **Sudoku** solve). Editable source and music/foley credits live in [`demo/cinetic/`](demo/cinetic/) (`CREDITS.md`).
+
+## Sample Rendered Environments
+
+| Chess (Stockfish 18) | FPS Aim (Relative Mouse) | Tetris SRS (`action_seq`) | 2048 (Expectimax) |
+| --- | --- | --- | --- |
+| ![Chess](docs/samples/chess.png) | ![FPS Aim](docs/samples/fps_aim.png) | ![Tetris](docs/samples/tetris.png) | ![2048](docs/samples/2048.png) |
+
+| Minesweeper (CSP) | Connect-4 (Minimax) | Sudoku (MRV) |
+| --- | --- | --- |
+| ![Minesweeper](docs/samples/minesweeper.png) | ![Connect-4](docs/samples/connect4.png) | ![Sudoku](docs/samples/sudoku.png) |
 
 It starts from the base Gemma-4 E2B instruction model because NOCA 1.2 (`noca12_polish_dpo`) forgot `58.6 pp` of multi-doc reasoning compared to base E2B on matched `v4_hard` IDs (`173/373` vs `129/373`), spammed `terminate` (`251` calls vs `45` in NOCA 1.0), and leaked `<|tool_response>` stop boundaries (`49` stops across 718 eval tasks). Every bug identified in the NOCA 1.0 to 1.2 post-mortem is fixed structurally here.
 

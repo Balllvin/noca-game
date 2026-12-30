@@ -31,6 +31,7 @@ datasets/raw/
 *.db
 *.jsonl.gz
 *.mp4
+!demo/noca_game_demo.mp4
 *.webm
 *.avi
 *.mkv
